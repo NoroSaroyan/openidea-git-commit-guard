@@ -1,6 +1,6 @@
 id = "norosaroyan.git-commit-guard"
 name = "Git Commit Guard"
-version = "0.1.0"
+version = "0.1.1"
 description = "Local pre-commit checks for secrets, .env files, merge conflicts, breakpoints and focused tests. Review the exact Git changes you select."
 description-file = "docs/overview.md"
 change-notes-file = "CHANGELOG.md"

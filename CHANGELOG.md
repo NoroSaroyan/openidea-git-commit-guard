@@ -1,3 +1,8 @@
+## 0.1.1
+
+- Preview the Commit window and searchable review in the marketplace. Screenshots include English and Simplified Chinese captions.
+- This package needs OpenIDEA 0.1.63 (API 1.26). Version 0.1.0 has the same checks and permissions for OpenIDEA 0.1.62.
+
 ## 0.1.0
 
 - Check selected changes and the commit message from the Commit window.

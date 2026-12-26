@@ -6,7 +6,7 @@ Catch a private `.env`, a token pasted into a commit message or a test left on `
 
 ## Try it in a minute
 
-1. In OpenIDEA 0.1.62 or 0.1.63, search **Settings → Plugins → Available** for **Git Commit Guard**. To install directly, download the [signed package and SHA-256](https://github.com/NoroSaroyan/openidea-git-commit-guard/releases/tag/v0.1.0), verify the checksum and choose **Settings → Plugins → ⚙ → Install Plugin from Package File…**.
+1. In **Settings → Plugins → Available**, search for **Git Commit Guard**. To install directly, download the signed package and checksum for [OpenIDEA 0.1.63](https://github.com/NoroSaroyan/openidea-git-commit-guard/releases/tag/v0.1.1) or [0.1.62](https://github.com/NoroSaroyan/openidea-git-commit-guard/releases/tag/v0.1.0), verify the SHA-256 and choose **Settings → Plugins → ⚙ → Install Plugin from Package File…**.
 2. In a trusted Git project, add `// @no-commit` to a source file. In **Commit**, select the added line. **OpenIDEA runs Save All** to prepare the diff, even for a manual review.
 3. Click the shield above the message or choose **Tools → Git Commit Guard: Check Selected Changes**. Filter results by rule, file or folder. Press Enter to open a matching line with optional project read access. Without it, the **Open permissions** button takes you to the relevant setting.
 4. Exclude the test line and check again. A notification summarizes a clean review. Remove the trial comment. No commit is needed.
@@ -53,6 +53,6 @@ RUSTUP_TOOLCHAIN=1.95.0 OPENIDEA_TYPECHECK=1 GUARD_UI=1 sh tests/verify.sh
 
 `dist/unsigned/` contains the API 1.25 package and SHA-256. To check the same file against the other host, switch `OPENIDEA_SOURCE` to its prepared checkout and run `sh tests/host.sh` followed by `OPENIDEA_TYPECHECK=1 sh tests/menu.sh`.
 
-With the v0.1.63 host, `sh tests/gallery.sh` builds and verifies the optional API 1.26 version with localized screenshots in `dist/gallery/`. Both builds use the same WebAssembly and plugin ID. Install one. OpenIDEA 0.1.62 needs the package in `dist/unsigned/`.
+**Release builds:** Tag `v0.1.0` uses the output of `tests/verify.sh` (API 1.25). For `v0.1.1`, use the v0.1.63 host and run `sh tests/gallery.sh` after verification. It sets the API requirement to 1.26 and adds the localized screenshots from `docs/gallery.toml`. The archive to sign is in `dist/gallery/`. Both public releases run the same checks. Local builds are unsigned.
 
 [OpenIDEA commit API](https://github.com/l0ng-ai/openidea/blob/v0.1.62/plugins/README.md#commits) · [License](LICENSE) · [Third-party notices](NOTICE)
