@@ -1,0 +1,35 @@
+{
+  "type": "object",
+  "properties": {
+    "localFiles": {
+      "type": "boolean",
+      "title": "Warn about new local files",
+      "description": "Check for .env files, private key stores, local IDE settings and generated folders such as node_modules and .venv.",
+      "default": true
+    },
+    "protectedPaths": {
+      "type": "string",
+      "title": "Files and folders to keep local",
+      "description": "Enter paths from the Git root, separated by commas. End folders with a slash: config/dev.yml, scratch/. This also covers edits to tracked files.",
+      "default": ""
+    },
+    "literalSecrets": {
+      "type": "boolean",
+      "title": "Check for hardcoded passwords and API keys",
+      "description": "Look for values assigned to sensitive names. Recognizable tokens and private keys are always checked.",
+      "default": true
+    },
+    "debuggers": {
+      "type": "boolean",
+      "title": "Check for breakpoints and debug helpers",
+      "description": "Catch debugger statements, breakpoint(), dbg! and similar calls. Ordinary logging is allowed.",
+      "default": true
+    },
+    "focusedTests": {
+      "type": "boolean",
+      "title": "Check for focused tests",
+      "description": "Warn when .only or a focused test could leave the rest of the suite out of a run.",
+      "default": true
+    }
+  }
+}

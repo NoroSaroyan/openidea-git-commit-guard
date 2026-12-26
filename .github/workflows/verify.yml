@@ -1,0 +1,60 @@
+name: Verify Git Commit Guard
+on:
+  pull_request:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: OpenIDEA ${{ matrix.version }}
+    runs-on: macos-15
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - version: '0.1.62'
+            revision: 71464ce92e6713074ac162894e904a314adae50c
+          - version: '0.1.63'
+            revision: 7e204e15aed6c2305d36e565c8133a2b03639484
+    env:
+      OPENIDEA_SOURCE: ${{ github.workspace }}/target/host-sdk
+      CARGO_PROFILE_DEV_DEBUG: '0'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: l0ng-ai/openidea
+          ref: ${{ matrix.revision }}
+          path: target/host-sdk
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          version: 11.21.0
+      - name: Prepare the IDE and plugin toolchains
+        working-directory: target/host-sdk
+        run: |
+          rustup toolchain install 1.95.0 --profile minimal --component clippy,rustfmt --target wasm32-wasip2
+          rustup toolchain install 1.98.0 --profile minimal
+          cargo +1.98.0 build --locked -p ide-host --bin openidea-plugin
+          pnpm install --frozen-lockfile --ignore-scripts
+      - name: Check rules, package, Git selections and Commit UI
+        env:
+          RUSTUP_TOOLCHAIN: 1.95.0
+          OPENIDEA_TYPECHECK: '1'
+          GUARD_UI: '1'
+        run: sh tests/verify.sh
+      - name: Check the optional gallery package
+        if: matrix.version == '0.1.63'
+        env:
+          RUSTUP_TOOLCHAIN: 1.95.0
+        run: sh tests/gallery.sh

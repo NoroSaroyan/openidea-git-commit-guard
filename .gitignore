@@ -1,0 +1,6 @@
+/target/
+/dist/
+/LOCAL-HANDOFF.md
+/docs/marketplace.md
+/.openidea/
+.DS_Store

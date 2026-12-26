@@ -1,0 +1,11 @@
+[[screenshots]]
+path = "docs/screenshots/commit-light.png"
+alt = "The Commit window links to a private .env and a focused test before committing."
+
+[[screenshots]]
+path = "docs/screenshots/review-dark.png"
+alt = "The searchable review lists a possible credential, an environment file, a focused test and a breakpoint."
+
+[[screenshots]]
+path = "docs/screenshots/review-zh.png"
+alt = "The same four findings with Simplified Chinese explanations and file locations."

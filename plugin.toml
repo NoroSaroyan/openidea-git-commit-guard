@@ -1,0 +1,41 @@
+id = "norosaroyan.git-commit-guard"
+name = "Git Commit Guard"
+version = "0.1.0"
+description = "Local pre-commit checks for secrets, .env files, merge conflicts, breakpoints and focused tests. Review the exact Git changes you select."
+description-file = "docs/overview.md"
+change-notes-file = "CHANGELOG.md"
+authors = ["NoroSaroyan"]
+license = "MIT"
+categories = ["vcs", "tools"]
+icon = "icon.svg"
+engines.openidea = "^1.25"
+wasm = "dist/plugin.wasm"
+activation = ["on-command:*"]
+
+[capabilities]
+required = ["vcs.read"]
+optional = ["project.read"]
+
+[capabilities.reasons]
+"vcs.read" = "Check the message and selected Git changes locally. OpenIDEA runs Save All before preparing the diff. Warnings omit matched values."
+"project.read" = "Jump from a manual review to the matching line in your working file. Automatic checks work without this permission."
+
+[[contributes.commitChecks]]
+id = "guard"
+title = "Git Commit Guard"
+
+[[contributes.commands]]
+id = "review"
+title = "Git Commit Guard: Check Selected Changes"
+icon = "guard.svg"
+
+[[contributes.menus]]
+menu = "commit.message"
+command = "review"
+
+[[contributes.menus]]
+menu = "tools"
+command = "review"
+
+[contributes.settings]
+schema = "settings.schema.json"

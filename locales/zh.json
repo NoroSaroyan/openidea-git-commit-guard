@@ -1,0 +1,18 @@
+{
+  "Git Commit Guard: Check Selected Changes": "Git Commit Guard：检查已选更改",
+  "The Commit window links to a private .env and a focused test before committing.": "提交前，提交窗口提供链接，可定位私有的 .env 文件和单独运行的测试。",
+  "The searchable review lists a possible credential, an environment file, a focused test and a breakpoint.": "可搜索的检查结果列出了疑似凭据、环境变量文件、单独运行的测试和断点。",
+  "The same four findings with Simplified Chinese explanations and file locations.": "同样的四项检查结果，附有简体中文说明和文件位置。",
+  "Check the message and selected Git changes locally. OpenIDEA runs Save All before preparing the diff. Warnings omit matched values.": "在本地检查提交说明及已选的 Git 更改。OpenIDEA 在生成差异前会执行「全部保存」。提示中不会显示匹配到的值。",
+  "Jump from a manual review to the matching line in your working file. Automatic checks work without this permission.": "从手动检查结果跳转到工作文件中的对应行。自动检查无需此权限。",
+  "Warn about new local files": "提醒新加入的本地文件",
+  "Check for .env files, private key stores, local IDE settings and generated folders such as node_modules and .venv.": "检查 .env 文件、私钥库、IDE 本地设置以及 node_modules、.venv 等自动生成的文件夹。",
+  "Files and folders to keep local": "仅限本地使用的文件和文件夹",
+  "Enter paths from the Git root, separated by commas. End folders with a slash: config/dev.yml, scratch/. This also covers edits to tracked files.": "输入相对于 Git 根目录的路径，用英文逗号分隔。文件夹以斜杠结尾，例如 config/dev.yml, scratch/。也会检查对已跟踪文件的修改。",
+  "Check for hardcoded passwords and API keys": "检查硬编码的密码和 API 密钥",
+  "Look for values assigned to sensitive names. Recognizable tokens and private keys are always checked.": "检查赋给敏感变量的值。始终检查可识别的令牌和私钥。",
+  "Check for breakpoints and debug helpers": "检查断点和调试代码",
+  "Catch debugger statements, breakpoint(), dbg! and similar calls. Ordinary logging is allowed.": "检查 debugger 语句、breakpoint()、dbg! 等调试调用。普通日志不受影响。",
+  "Check for focused tests": "检查单独运行的测试",
+  "Warn when .only or a focused test could leave the rest of the suite out of a run.": "当 .only 等标记可能导致其他测试被跳过时发出提醒。"
+}
